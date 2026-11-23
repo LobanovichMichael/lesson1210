@@ -499,13 +499,6 @@ public class GameController {
                 System.out.println("Не удалось исправить файл с рекордом");
             }
         }
-
-//        try (Scanner sc = new Scanner(filePath)) {
-//            result = sc.nextInt();
-//        } catch (IOException e) {
-//            System.out.println("Не удалось прочитать лучший результат предыдущих игр!");
-//        }
-
         return result;
     }
 

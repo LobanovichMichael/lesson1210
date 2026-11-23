@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.lesson1210.StartController">
+   <children>
+      <Button layoutX="266.0" layoutY="88.0" mnemonicParsing="false" onAction="#startGame" prefHeight="86.0" prefWidth="267.0" text="Начать игру" />
+      <Button layoutX="266.0" layoutY="349.0" mnemonicParsing="false" onAction="#exit" prefHeight="86.0" prefWidth="267.0" text="Выйти" />
+   </children>
+</AnchorPane>
