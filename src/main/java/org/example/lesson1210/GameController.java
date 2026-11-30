@@ -2,13 +2,19 @@ package org.example.lesson1210;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -199,6 +205,21 @@ public class GameController {
             coins.add(coin);
             gamePane.getChildren().add(coin);
             coinsCount--;
+        }
+    }
+
+    @FXML
+    protected void goToMainMenu(ActionEvent event){
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(StartController.class.getResource("start-view.fxml"));
+            Parent root = fxmlLoader.load();
+            Button button = (Button) event.getSource();
+            Scene scene = button.getScene();
+            Stage stage = (Stage)scene.getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            System.out.println("Не удалось вернуться в главное меню");
         }
     }
 
