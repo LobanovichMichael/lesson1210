@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
@@ -112,6 +113,8 @@ public class GameController {
     /** Список активных врагов на игровом поле. */
     private List<Enemy> enemies = new ArrayList<>();
 
+    AnimationTimer timer;
+
     /**
      * Внутренний класс, описывающий врага.
      * Хранит прямоугольник для отрисовки и вектор движения.
@@ -175,12 +178,13 @@ public class GameController {
         spawnCoin(COINS_COUNT);
 
         // Запускаем игровой цикл: handle() вызывается на каждом кадре
-        new AnimationTimer() {
+        timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
                 update(now);
             }
-        }.start();
+        };
+        timer.start();
     }
 
     /**
@@ -209,12 +213,11 @@ public class GameController {
     }
 
     @FXML
-    protected void goToMainMenu(ActionEvent event){
+    protected void goToMainMenu() {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(StartController.class.getResource("start-view.fxml"));
             Parent root = fxmlLoader.load();
-            Button button = (Button) event.getSource();
-            Scene scene = button.getScene();
+            Scene scene = gamePane.getScene();
             Stage stage = (Stage)scene.getWindow();
             stage.setScene(new Scene(root));
             stage.show();
@@ -410,6 +413,16 @@ public class GameController {
         }
     }
 
+
+    private void showGameOverAlert(){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Игра окончена!");
+        alert.setHeaderText(null);
+        alert.setContentText("Жизни закончились!");
+        alert.showAndWait();
+        goToMainMenu();
+    }
+
     /**
      * Обновляет состояние игрока при столкновении с врагом:
      * уменьшает количество жизней с учётом задержки между попаданиями
@@ -440,8 +453,10 @@ public class GameController {
                     // Уменьшаем количество жизней игрока на 1.
                     playerHP -= 1;
 
-                    // Отладочный вывод текущего количества жизней в консоль.
-                    System.out.println(playerHP);
+                    if (playerHP <= 0) {
+                        timer.stop();
+                        Platform.runLater(() -> showGameOverAlert());
+                    }
 
                     // Запоминаем время текущего попадания.
                     // Именно от этого значения будет отсчитываться следующий период неуязвимости.
